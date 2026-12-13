@@ -19,9 +19,12 @@ from datetime import datetime
 from pathlib import Path
 
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 
 
 app = Flask(__name__)
+
+CORS(app, origins=["http://localhost:5500", "http://127.0.0.1:5500"])
 
 # Store courses.json in the same directory as this app.py file.
 COURSES_FILE = Path(__file__).resolve().parent / "courses.json"
